@@ -1,21 +1,15 @@
-// 01.메인영역 시작 --------------------------------------------------------------------
+// 01. 메인영역 시작 --------------------------------------------------------------------
 const topButton = document.querySelector("#topButton");
-topButton.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+
+if (topButton) {
+  topButton.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   });
-});
-// 상단바 가상 링크 이동 방지
-const topbarLinks = document.querySelectorAll(
-  ".detail-topbar a"
-);
-topbarLinks.forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-  });
-});
-// 01.메인영역 끝 --------------------------------------------------------------------
+}
+// 01. 메인영역 끝 --------------------------------------------------------------------
 
 
 // 02.상세페이지 영역 시작 --------------------------------------------------------------------
