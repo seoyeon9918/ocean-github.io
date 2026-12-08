@@ -1,0 +1,1111 @@
+/* -------------------------------- 기본 설정 시작 -------------------------------- */
+* {box-sizing: border-box;}
+html {scroll-behavior: smooth; scroll-padding-top: 30px;}
+body {
+  margin: 0; background: #EBEBEB; color: #282828;
+  word-break: keep-all; font-family: 'Pretendard', sans-serif;
+}
+a {color: inherit; text-decoration: none; cursor: pointer;}
+img {display: block; max-width: 100%;}
+/* -------------------------------- 기본 설정 끝 -------------------------------- */
+
+
+/* -------------------------------- 폰트 시작 -------------------------------- */
+/* Pretendard Thin - 100 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2'); font-weight: 100; font-display: swap;
+}
+/* Pretendard ExtraLight - 200 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2'); font-weight: 200; font-display: swap;
+}
+/* Pretendard Light - 300 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2'); font-weight: 300; font-display: swap;
+}
+/* Pretendard Regular - 400 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap;
+}
+/* Pretendard Medium - 500 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap;
+}
+/* Pretendard SemiBold - 600 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap;
+}
+/* Pretendard Bold - 700 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap;
+}
+/* Pretendard ExtraBold - 800 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap;
+}
+/* Pretendard Black - 900 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2'); font-weight: 900; font-display: swap;
+}
+/* 폰트 굵기 클래스 */
+.thin {font-weight: 100;}
+.extralight {font-weight: 200;}
+.light {font-weight: 300;}
+.regular {font-weight: 400;}
+.medium {font-weight: 500;}
+.semibold {font-weight: 600;}
+.bold {font-weight: 700;}
+.extrabold {font-weight: 800;}
+.black {font-weight: 900;}
+/* 그 외 폰트 */
+@font-face {
+  font-family: 'Thesignature'; src: url('../fonts/Thesignature.otf') format('opentype');
+  font-weight: normal; font-style: normal; font-display: swap;
+}
+/* -------------------------------- 폰트 끝 -------------------------------- */
+
+
+
+/* -------------------------------- 맨위로가기 버튼 시작 -------------------------------- */
+.top-button {
+  position: fixed; right: 33px; bottom: 35px; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%; background-color: #D8D8D8;
+  cursor: pointer; z-index: 999; transition: background-color 0.25s ease;
+}
+/* 위쪽 화살표 */
+.top-arrow {
+  width: 15px; height: 15px;
+  border-top: 4px solid #ffffff; border-left: 4px solid #ffffff; border-radius: 2px;
+  transform: translateY(4px) rotate(45deg); transition: border-color 0.25s ease;
+}
+/* 마우스 호버 */
+.top-button:hover {background-color: #2857a5;}
+.top-button:hover .top-arrow {border-color: #fff;}
+/* -------------------------------- 맨위로가기 버튼 끝 -------------------------------- */
+
+
+
+/* -------------------------------- 리모컨 시작 -------------------------------- */
+/* 리모컨 전체 */
+.remote {
+  position: fixed;  top: 40%; left: max(20px, calc(50% - 600px));
+  transform: translateY(-50%); width: 220px; max-height: calc(100vh - 40px); z-index: 1000;
+}
+/* 리모컨 배경 */
+.remote-inner {
+  padding: 16px 15px 15px;background: #0D3586; border-radius: 20px; color: #ffffff;
+  overflow-y: auto; max-height: calc(100vh - 40px); scrollbar-width: thin;
+}
+/* 리모컨 로고 */
+.remote-logo {
+  display: flex; align-items: center; gap: 12px; min-height: 65px;
+  padding: 12px; margin-bottom: 14px; border-radius: 12px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.remote-logo:hover {background: #2857a5;}
+.remote-logo img {width: 35px;}
+.logo-icon {font-size: 24px;}
+.logo-text {display: flex; flex-direction: column; gap: 3px; text-align: left;}
+.logo-text strong {font-size: 18px;}
+.logo-text small {font-size: 10px;}
+/* 리모컨 메뉴 */
+.remote-nav {
+  display: flex; flex-direction: column; gap: 5px;
+  padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+.remote-nav a {
+  display: flex; align-items: center; min-height: 42px; padding: 8px 12px;
+  border-radius: 9px; font-size: 15px;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+.remote-nav a.active {background-color: #2857a5;}
+.remote-nav a:hover {background: #2857a5;}
+.remote-nav img {margin-right: 10px; width: 17px;}
+/* 리모컨 - PDF 바로가기 */
+.remote-pdf {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-top: 18px; padding: 24px 20px; background: #2E80E1; border-radius: 17px;
+  font-size: 15px; line-height: 1.3; transition: background 0.2s;
+}
+.remote-pdf:hover {background: #438ff0;}
+.pdf-icon {width: 35px; padding-right: 3px;}
+/* -------------------------------- 리모컨 끝 -------------------------------- */
+
+
+
+/* -------------------------------- 메인 콘텐츠 시작 -------------------------------- */
+/* 00. 메인 영역 시작 -------------------------------- */
+.portfolio {
+  width: 100%; max-width: 870px; margin-left: calc(50% - 237px);
+  background: #EBEBEB; overflow: hidden;
+  box-shadow: 0px 0px 10px 3px #7d7d7d3f
+}
+/* 00. 메인 영역 끝 -------------------------------- */
+
+/* 01. 홈 시작 -------------------------------- */
+/* 메인 화면 */
+.home {
+  position: relative; width: 100%; margin: 0;
+  padding: 0; overflow: hidden; background: transparent;
+}
+.home-bg {display: block; width: 100%; height: auto; margin: 0;}
+.home-title {
+  position: absolute; z-index: 2; top: 8.5%; left: 10%; margin: 0;
+  font-size: clamp(22px, 4.8vw, 54px); font-weight: 400;
+  line-height: 1.5; letter-spacing: -0.05em; word-break: keep-all;
+}
+.home-title span {color: #2057bb; font-weight: 700;}
+/*  타이틀 타이핑 효과 */
+.home-title {visibility: hidden;}
+.home-title.typing-ready {visibility: visible;}
+.home-title .typing-cursor {
+  display: inline-block; width: 2px; height: 0.9em;
+  margin-left: 3px; background: #a2a2a2;
+  vertical-align: -0.05em; animation: cursorBlink 0.7s step-end infinite;
+}
+@keyframes cursorBlink {50% {opacity: 0;}}
+/* 01. 홈 끝 -------------------------------- */
+
+/* 01-1. 홈 시작 -------------------------------- */
+.hometro {position: relative; width: 100%; overflow: hidden; line-height: 1.5;}
+.hometro-bg {display: block; width: 100%; height: auto;}
+.hometro-content {
+  position: absolute; z-index: 2; top: 7%; right: 10%;
+  width: 65%; text-align: right; box-sizing: border-box;
+}
+.hometro-title {
+  margin: 0; color: #282828; font-size: clamp(24px, 3.5vw, 48px);
+  font-weight: 300; line-height: 1.4; letter-spacing: -0.06em; word-break: keep-all;
+}
+.hometro-title span {color: #2057bb; font-weight: 600;}
+.hometro-description {
+  margin-top: 42px; color: #282828; font-size: clamp(10px, 1.3vw, 20px);
+  line-height: 1.3; letter-spacing: -0.055em; word-break: keep-all;
+}
+.hometro-description p {margin: 0 0 35px; font-weight: 300;}
+.hometro-description strong {font-weight: 600;}
+.hometro-description .hometro-highlight {color: #2057bb;}
+.hometro-tags {
+  display: flex; flex-wrap: wrap; justify-content: flex-end;
+  gap: 10px; margin: 50px 0 0; padding: 0; list-style: none;
+}
+.hometro-tags li {
+  padding: 7px 22px; border-radius: 999px; background: #2057bb; color: #fff;
+  font-size: clamp(10px, 1.3vw, 20px); font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+/* 01-1. 홈 끝 -------------------------------- */
+
+/* 01-2. 홈 시작 -------------------------------- */
+.hometro-intro {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+  width: 100%; overflow: hidden; background: #f8f7f6; isolation: isolate;
+}
+.hometro-intro-bg {grid-area: 1 / 1; display: block; width: 100%; height: auto;}
+/* 이미지 하단 그라데이션 */
+.hometro-intro::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; background: linear-gradient(
+    to bottom, rgba(248, 247, 246, 0) 15%, rgba(248, 247, 246, 0.08) 28%,
+    rgba(248, 247, 246, 0.55) 42%, #f8f7f6 58%, #f8f7f6 100%
+  );
+}
+/* 텍스트 */
+.hometro-intro-content {
+  grid-area: 1 / 1; align-self: start; z-index: 2; box-sizing: border-box;
+  width: 100%; padding: 65% 8% 10%; color: #282828; word-break: keep-all;
+}
+.hometro-intro-title {
+  margin: 0; font-size: clamp(24px, 3.5vw, 48px); font-weight: 300;
+  line-height: 1.3; letter-spacing: -0.06em;
+}
+.hometro-intro-title span {color: #2057bb; font-weight: 600;}
+.hometro-intro-description {
+  margin-top: 35px; font-size: clamp(10px, 1.3vw, 20px);
+  line-height: 1.6; letter-spacing: -0.055em;
+}
+.hometro-intro-description p {margin: 0 0 20px; font-weight: 300;}
+.hometro-intro-description strong {font-weight: 600;}
+.hometro-intro-highlight {
+  margin: 35px 0 0; color: #2057bb; font-size: clamp(15px, 1.6vw, 30px);
+  font-weight: 600; line-height: 1.5; letter-spacing: -0.06em;
+}
+/* 01-2. 홈 끝 -------------------------------- */
+
+/* 02. 프로필 시작 -------------------------------- */
+.profile {width: 100%; background: #fff; color: #222; overflow: hidden;}
+.profile-hero {width: 100%;}
+.profile-hero img {display: block; width: 100%; height: auto;}
+/* 3분할 */
+.profile-intro {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  border-top: 5px solid #fff; background: #fff;
+}
+.profile-intro-item {
+  position: relative; min-width: 0; aspect-ratio: 0.78 / 1;
+  background: #123D91; color: #fff;
+}
+/* 01 */
+.profile-intro-left {display: flex; align-items: flex-end; padding: 25px;}
+.profile-name h2 {
+  margin: 0 0 5px; font-size: 36px;
+  font-weight: 700; letter-spacing: -1.5px;
+}
+.profile-name p {margin: 0; font-size: 21px; font-weight: 400;}
+
+/* 02 */
+.profile-intro-center {
+  display: flex; align-items: center;
+  justify-content: center; text-align: center;
+}
+.profile-intro-center p {
+  margin: 0; font-size: 11px; font-weight: 500;
+  line-height: 1.4; letter-spacing: 0.5px;
+}
+/* 03 */
+.profile-intro-right {
+  display: flex; align-items: flex-start;
+  justify-content: flex-start; padding: 25px 20px; text-align: right;
+}
+.profile-intro-right p {
+  width: 100%; margin: 0; font-size: 10px;
+  font-weight: 500; line-height: 1.5; letter-spacing: 0.5px;
+}
+
+/* 인포메이션 */
+.profile-content {padding: 65px 60px 100px;}
+.profile-info-block {padding-bottom: 32px; margin-bottom: 37px; border-bottom: 1px solid #888;}
+.profile-info-block:last-child {padding-bottom: 0; margin-bottom: 0; border-bottom: none;}
+
+/* 경력 */
+.profile-heading {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 20px;
+}
+.profile-heading h3 {
+  margin: 0; color: #2455B8; font-size: 28px;
+  font-weight: 800; letter-spacing: -0.7px;
+}
+.profile-heading span {color: #2455B8; font-size: 18px; font-weight: 700;}
+
+/* 학력 */
+.profile-info-list {display: flex; flex-direction: column; gap: 7px;}
+.profile-info-row {
+  display: grid; grid-template-columns: 135px 1fr;
+  align-items: start; gap: 10px; font-size: 20px; line-height: 1.4;
+}
+.profile-info-row strong {font-weight: 700; letter-spacing: -0.5px;}
+.profile-info-row p {margin: 0; font-weight: 400; letter-spacing: -0.3px;}
+
+/* 자격증 */
+.profile-license-list {display: grid; grid-template-columns: 1fr 1fr; gap: 30px;}
+.profile-license-column {display: flex; flex-direction: column; gap: 7px;}
+.profile-license-column .profile-info-row {grid-template-columns: 140px 1fr; font-size: 19px;}
+/* 02. 프로필 끝 -------------------------------- */
+
+/* 03. 목차 시작 -------------------------------- */
+.design-index {width: 100%; padding: 10px 15%; background: #f1f1f1; }
+.design-index-mainimg {width: 100%}
+.design-index-mainimg img {display: block; width: 100%; height: auto;}
+.design-index-list {
+  display: flex; flex-direction: column; gap: 11px;
+  width: 100%; margin-bottom: 50px; margin-top: 30px;
+}
+.design-index-item {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 76px; padding: 0 32px; border-radius: 13px;
+  background: #e5e5e5; color: #222; text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.design-index-item span {font-size: 21px; font-weight: 500; letter-spacing: -0.7px;}
+.design-index-item strong {font-size: 23px; font-weight: 700;}
+.design-index-item:hover {background: #123D91; color: #fff;}
+/* 03. 목차 끝 -------------------------------- */
+
+/* 04. 상세페이지 디자인 시작 -------------------------------- */
+.detail-page {width: 100%; overflow: hidden; color: #fff; background: #04050A;}
+/* (01) 상단 비주얼 */
+/* 상단 + 중앙 공통 배경 */
+.detail-top {
+  position: relative; width: 100%;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(4, 5, 10, 0) 25%, /* 그라데이션이 시작되는 위치 */
+      rgba(4, 5, 10, 0.25) 48%, /* 그라데이션이 진해지는 위치 */
+      rgba(4, 5, 10, 0.85) 75%, /* 그라데이션이 거의 꽉 차는 위치 */
+      #04050A 100%
+    ), url("https://res.cloudinary.com/dannjf5lf/image/upload/v1796708208/dp_bg_oxxghb.jpg");
+  background-repeat: no-repeat; background-position: center top; background-size: 100% 190%;
+}
+/* 상단 핸드폰 영역 */
+.detail-hero {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 500px; padding: 55px 40px 20px;
+}
+.detail-hero-phone {
+  width: 75%; max-width: 590px; opacity: 0; transform: translateY(25px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.detail-hero-phone.show {opacity: 1; transform: translateY(0);}
+.detail-hero-phone.float {animation: detailFloating 4s ease-in-out infinite;}
+.detail-hero-phone img {display: block; width: 100%; height: auto;}
+@keyframes detailFloating {
+  0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-12px);}
+}
+/* (02)중앙 설명 */
+.detail-intro {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 300px; padding: 35px 30px 80px; text-align: center;
+}
+.detail-intro-content {width: 100%;}
+.detail-intro-title {margin: 0; font-size: 42px; font-weight: 300; letter-spacing: -1.5px;}
+.detail-intro-title span {
+  font-weight: 600; background: linear-gradient(90deg, #4D9EFF, #00D7C9);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.detail-intro-subtitle {margin: 18px 0 28px; font-size: 13px; font-weight: 600; letter-spacing: 5px;}
+.detail-intro-description {font-size: 15px; font-weight: 300; line-height: 1.5; color: rgba(255, 255, 255, 0.8);}
+.detail-intro-description p {margin: 0;}
+.detail-intro-description strong {font-weight: 600; color: #fff;}
+
+/* (03)미리보기 영역 */
+.detail-preview {width: 100%; min-height: 750px; padding: 65px 8% 85px; background: #04050A;}
+/* 전체 미리보기 레이아웃 */
+.detail-preview-inner {
+  display: grid; grid-template-columns: 44% 50%; grid-template-rows: auto auto;
+  grid-template-areas: "thumbnail phone" "button phone";
+  align-items: center; justify-content: space-between; column-gap: 3%;
+  row-gap: 25px; width: 100%; max-width: 850px; margin: 0 auto;
+}
+/* 썸네일 */
+.detail-thumbnail-area {grid-area: thumbnail; width: 100%; min-width: 0;}
+.detail-thumbnail-list {display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%;}
+.detail-thumbnail {
+  position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 200 / 296;
+  overflow: hidden; border: 2px solid transparent; border-radius: 5px;
+  background: #222; cursor: pointer; transition: border-color 0.25s ease;
+}
+.detail-thumbnail img {
+  display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%);
+  opacity: 0.65; transition: filter 0.3s ease, opacity 0.3s ease;
+}
+/* 선택된 썸네일 */
+.detail-thumbnail.active {border-color: #42BFFF;}
+.detail-thumbnail.active img {filter: grayscale(0%); opacity: 1;}
+/* 마우스 오버 */
+.detail-thumbnail:hover img {filter: grayscale(0%); opacity: 1;}
+/* VIEW MORE 버튼 */
+.detail-view-more {
+  grid-area: button; position: relative; display: flex; align-items: center; justify-content: space-between;
+  width: 190px; max-width: 100%; min-height: 44px; margin-top: 0; padding: 0 13px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.65); color: #fff; text-decoration: none;
+  font-size: 15px; font-weight: 400; transition: color 0.35s ease; isolation: isolate;
+}
+.detail-view-more::before {
+  position: absolute; top: 0; left: 0; z-index: -1; width: 0; height: 100%;
+  background: #fff; content: ""; transition: width 0.4s ease;
+}
+.detail-view-more:hover {color: #111;}
+.detail-view-more:hover::before {width: 100%;}
+.detail-view-arrow {font-size: 23px; font-weight: 300; transition: transform 0.35s ease;}
+.detail-view-more:hover .detail-view-arrow {transform: translateX(4px);}
+/* 핸드폰 미리보기 */
+.detail-preview-phone {
+  grid-area: phone; display: flex; justify-content: center;
+  align-items: center; width: 100%; min-width: 0;
+}
+.detail-screen-wrap {position: relative; width: 100%; max-width: 270px; margin: 0 auto;}
+/* 핸드폰 내부 화면 위치 및 크기 */
+.detail-screen-window {
+  position: absolute; top: 1%; left: 1%; z-index: 1; width: 98%; height: 98%;
+  overflow-y: auto; overflow-x: hidden; border-radius: 10% / 10%;
+  background: #fff; scrollbar-width: none;
+}
+.detail-screen-window::-webkit-scrollbar {display: none;}
+/* 랜딩페이지 이미지 */
+.detail-screen-content {width: 100%;}
+.detail-screen-content img {display: block; width: 100%; height: auto;}
+/* 핸드폰 프레임 */
+.detail-screen-frame {
+  position: relative; z-index: 2; display: block;
+  width: 100%; height: auto; pointer-events: none;
+}
+/* 04. 상세페이지 디자인 끝 -------------------------------- */
+
+
+/* 05. 광고디자인 시작 -------------------------------- */
+.ad-design {
+  position: relative; width: 100%; overflow: hidden; color: #fff; background-color: #04050A;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(4, 5, 10, 0.05) 0%,
+      rgba(4, 5, 10, 0.25) 35%,
+      rgba(4, 5, 10, 0.85) 65%,
+      #04050A 100%
+    ), url("https://res.cloudinary.com/dannjf5lf/image/upload/v1796700486/ad_bg_tdbmze.jpg");
+  background-repeat: no-repeat; background-position: center top; background-size: 100% 100%, 100% auto;
+}
+/* (01) 상단 컴퓨터 비주얼 영역 */
+.ad-design-hero {position: relative; width: 100%; aspect-ratio: 885 / 645; padding: 0;}
+.ad-design-computer {
+  position: absolute; bottom: 0; left: 50%; width: 65%; max-width: 650px;
+  opacity: 0; transform: translateX(-50%); transition: opacity 1.2s ease;
+}
+.ad-design-computer.show {opacity: 1;}
+.ad-design-computer img {display: block; width: 100%; height: auto;}
+/* (02) 중앙 설명 영역 */
+.ad-design-intro {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 530px; padding: 65px 30px 20px; text-align: center;
+}
+.ad-design-intro-content {width: 100%;}
+.ad-design-title {margin: 0; font-size: 42px; font-weight: 300; letter-spacing: -1.5px;}
+.ad-design-title span {
+  font-weight: 600; background: linear-gradient(90deg, #4D9EFF, #00D7C9);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.ad-design-subtitle {margin: 18px 0 28px; font-size: 13px; font-weight: 600; letter-spacing: 5px;}
+.ad-design-description {
+  font-size: 15px; font-weight: 300;
+  line-height: 1.5;color: rgba(255, 255, 255, 0.8);
+}
+.ad-design-description p {margin: 0;}
+.ad-design-description strong {font-weight: 600; color: #fff;}
+/* VIEW MORE 버튼 */
+.ad-design-view-more {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  width: 190px; max-width: 100%; min-height: 44px; margin: 50px auto 0;
+  padding: 0 13px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #fff; text-decoration: none; font-size: 15px; font-weight: 400;
+  transition: color 0.35s ease; isolation: isolate;
+}
+.ad-design-view-more::before {
+  position: absolute; top: 0; left: 0; z-index: -1; width: 0; height: 100%;
+  background: #fff; content: "";  transition: width 0.4s ease;
+}
+.ad-design-view-more:hover {color: #111;}
+.ad-design-view-more:hover::before {width: 100%;}
+.ad-design-arrow {font-size: 23px; font-weight: 300; transition: transform 0.35s ease;}
+.ad-design-view-more:hover .ad-design-arrow {transform: translateX(4px);}
+/* (03) 하단 2줄 무한 슬라이드 영역 */
+.ad-design-slider {
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%; padding: 20px 0 90px; background: #04050A;
+}
+.ad-design-slider-window {
+  width: 100%; overflow: hidden; cursor: grab;touch-action: pan-y;
+  user-select: none; -webkit-user-select: none;
+}
+.ad-design-slider-window:active {cursor: grabbing;}
+.ad-design-slider-track {
+  display: flex; align-items: center; gap: 12px;
+  width: max-content; will-change: transform;
+}
+.ad-design-slider-track img {
+  display: block; flex: 0 0 auto; width: auto; height: 260px; max-width: none;
+  object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+}
+/* 05. 광고디자인 끝 -------------------------------- */
+
+
+/* 06. 카드뉴스디자인 시작 -------------------------------- */
+.card-news {
+  position: relative; width: 100%; overflow: hidden; color: #fff; background-color: #04050A;
+  background-image: url("https://res.cloudinary.com/dannjf5lf/image/upload/v1796703658/cardnews_bg__ctanjq.jpg"); background-size: 100% auto;
+  background-position: center top; background-repeat: no-repeat;
+}
+/* 상단 휴대폰 영역 */
+.card-news-hero {position: relative; width: 100%; overflow: hidden;}
+.card-news-hero img {padding-top: 8vw; display: block; width: 100%; height: auto;}
+/* 카드뉴스 소개 영역 */
+.card-news-intro {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+  width: 100%; padding: 65px 30px 80px; text-align: center; background: transparent;
+}
+.card-news-intro-content {width: 100%;}
+.card-news-title {margin: 0; font-size: 42px; font-weight: 300; letter-spacing: -1.5px;}
+.card-news-title span {
+  font-weight: 600; background: linear-gradient(90deg, #C77BFF, #5CAFFF);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.card-news-subtitle {margin: 18px 0 28px; font-size: 13px; font-weight: 600; letter-spacing: 5px;}
+.card-news-description {font-size: 15px; font-weight: 300; line-height: 1.5; color: rgba(255, 255, 255, 0.8);}
+.card-news-description p {margin: 0;}
+.card-news-description strong {font-weight: 600; color: #fff;}
+/* VIEW MORE 버튼 */
+.card-news-view-more {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  width: 190px; max-width: 100%; min-height: 44px; margin: 35px auto 0; padding: 0 13px;
+  overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.65); color: #fff; text-decoration: none;
+  font-size: 15px; font-weight: 400; transition: color 0.35s ease; isolation: isolate;
+}
+.card-news-view-more::before {
+  position: absolute; top: 0; left: 0; z-index: -1; width: 0; height: 100%;
+  background: #fff; content: ""; transition: width 0.4s ease;
+}
+.card-news-view-more:hover {color: #111;}
+.card-news-view-more:hover::before {width: 100%;}
+.card-news-arrow {font-size: 23px; font-weight: 300; transition: transform 0.35s ease;}
+.card-news-view-more:hover .card-news-arrow {transform: translateX(4px);}
+/* 슬라이드 영역 */
+.card-news-slider {position: relative; width: 100%; padding: 0 0 90px; background: transparent;}
+.card-news-slider-window {
+  width: 88%; max-width: 900px; margin: 0 auto; overflow: hidden; cursor: grab;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.card-news-slider-window:active {cursor: grabbing;}
+.card-news-slider-track {
+  display: flex; align-items: flex-start; width: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.card-news-slide-page {
+  flex: 0 0 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto); gap: 10px; box-sizing: border-box; padding: 0 5px;
+}
+.card-news-slide-page img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350;
+  object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+}
+/* 페이지네이션 */
+.card-news-pagination {
+  position: relative; width: 88%; max-width: 900px; height: 2.5px; margin: 55px auto 0;
+  background: rgba(255, 255, 255, 0.3); cursor: pointer;
+}
+.card-news-pagination-active {
+  position: absolute; top: 0; left: 0; width: 33.333%; height: 3px; background: #fff;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); pointer-events: none;
+}
+/* 06. 카드뉴스디자인 끝 -------------------------------- */
+
+
+/* 07. 웹 퍼블리싱 시작 -------------------------------- */
+.publishing {
+  position: relative; width: 100%; overflow: hidden; color: #fff;
+  background-color: #04050A; background-image: url("https://res.cloudinary.com/dannjf5lf/image/upload/v1796710077/webpub_bg_mtxgvs.jpg");
+  background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
+}
+/* 메인 이미지 */
+.publishing-hero {
+  padding: 60px 30px 0px 30px; /* 위쪽 오른쪽 아래쪽 왼쪽 */ position: relative; width: 100%;
+  display: flex; justify-content: center; align-items: flex-start;
+}
+.publishing-hero img {
+  display: block; width: 90.9%; max-width: 909px; height: auto;
+  opacity: 0; transform: translateY(25px); transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.publishing-hero img.is-visible {opacity: 1; transform: translateY(0);}
+/* 텍스트 */
+.publishings-intro {position: relative; width: 100%; padding: 65px 30px 100px; text-align: center;}
+.publishing-intro-content {width: 100%; max-width: 800px; margin: 0 auto;}
+.publishing-title {margin: 0; font-size: 42px; font-weight: 300; line-height: 1.3; color: #fff;}
+.publishing-title span {
+  background: linear-gradient(to right, #3F6FF0 0%, #87CDFE 100%); -webkit-background-clip: text;
+  background-clip: text; -webkit-text-fill-color: transparent; color: transparent; font-weight: 600;
+}
+.publishing-subtitle {margin: 18px 0 28px; font-size: 13px; font-weight: 600; letter-spacing: 5px;}
+.publishing-description {margin: 0; font-size: 18px; font-weight: 400; line-height: 1.8; color: #ddd;}
+.publishing-description p {margin: 0;}
+.publishing-description strong {font-weight: 700; color: #fff;}
+/* 07. 웹 퍼블리싱 끝 -------------------------------- */
+
+
+/* -------------------------------- 디자인스킬 시작 -------------------------------- */
+.dskill {width: 100%; background: #ffffff; color: #282828; overflow: hidden;}
+.dskill-inner {width: 82%; max-width: 1000px; margin: 0 auto;}
+.dskill-title {margin-bottom: 55px;}
+.dskill-title span {
+  display: block; margin-bottom: 10px; color: #004DBB;
+  font-size: 16px; font-weight: 600;
+}
+.dskill-title h2 {
+  margin: 0 0 20px; color: #004DBB; font-size: 32px;
+  font-weight: 600; letter-spacing: -1.5px;
+}
+.dskill-title p {
+  margin: 0; color: #282828; font-size: 18px;
+  font-weight: 300; line-height: 1.5; letter-spacing: -0.5px;
+}
+.dskill strong {font-weight: 600;}
+/* STEP 01. 디자인 툴 */
+.dskill .tool {position: relative; width: 100%; padding: 100px 0 90px;}
+.dskill .tool::after {
+  content: ""; position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%); width: 82%; height: 1px; background: #bababa;
+}
+.tool-list {display: flex; justify-content: space-between; gap: 12px; width: 100%;}
+.tool-item {
+  display: flex; flex: 1; min-width: 0; aspect-ratio: 1 / 1; flex-direction: column;
+  align-items: center; justify-content: center; gap: 15px; background: #F2F2F2; border-radius: 20px;
+}
+.tool-item img {display: block; width: 38%; max-width: 65px; aspect-ratio: 1 / 1; object-fit: contain;}
+.tool-item strong {font-size: 16px; font-weight: 600; text-align: center; letter-spacing: -0.5px;}
+/* STEP 02. AI 활용 디자인 */
+.dskill .ai {position: relative; width: 100%; padding: 100px 0 90px;}
+.dskill .ai::after {
+  content: ""; position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%); width: 82%; height: 1px; background: #bababa;
+}
+.ai-window {width: 100%; padding: 65px 7%; background: #F2F2F2; border-radius: 30px;}
+.ai-header {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; margin-bottom: 65px;
+}
+.ai-header > img {
+  width: 45px; height: 45px; padding: 12px; background: #ffffff;
+  border-radius: 50%; object-fit: contain; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+.ai-header-right {display: flex; align-items: center; gap: 10px;}
+.ai-header-right img {
+  width: 80px; height: 45px; padding: 12px 22px; background: #ffffff; border-radius: 30px;
+  object-fit: contain; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+.ai-chat {display: flex; flex-direction: column; align-items: flex-start; width: 100%;}
+.ai-question {
+  display: flex; flex-direction: column; align-items: flex-end; align-self: flex-end;
+  max-width: 80%; padding: 30px 35px; margin-bottom: 30px; background: #004DBB;
+  border-radius: 25px; color: #ffffff; text-align: right;
+}
+.ai-question span {font-size: 18px; font-weight: 300; line-height: 1.5;}
+.ai-question strong {font-size: 25px; font-weight: 600; line-height: 1.4;}
+.ai-answer {
+  padding: 20px 30px; margin-bottom: 30px; background: #DFDFDF;
+  border-radius: 22px; font-size: 18px; font-weight: 300;
+}
+.ai-main-image {width: 60%; overflow: hidden; border-radius: 25px;}
+.ai-main-image img {display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; object-fit: contain;}
+.ai-sub-images {
+  display: grid; grid-template-columns: 0.8fr 0.8fr 2fr; align-items: stretch;
+  gap: 12px; width: 100%; margin-top: 20px;
+}
+.ai-sub-images img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  border-radius: 12px; overflow: hidden;
+}
+.ai-sub-images img:nth-child(1),.ai-sub-images img:nth-child(2) {aspect-ratio: 1080 / 1350;}
+.ai-sub-images img:nth-child(3) {aspect-ratio: 1024 / 512;}
+.ai-caption {margin: 30px 0; color: #777777; font-size: 14px; font-weight: 300;}
+.ai-description {width: 100%; padding: 35px; background: #DFDFDF; border-radius: 25px;}
+.ai-description p {margin: 0; font-size: 19px; font-weight: 300; line-height: 1.6;}
+.ai-input {
+  display: flex; align-items: center; gap: 18px; width: 100%; height: 65px; padding: 0 25px;
+  margin-top: 35px; background: #ffffff; border-radius: 50px; box-shadow: 0 3px 15px rgba(0, 0, 0, 0.09);
+}
+.ai-input > img {width: 22px; height: 22px; object-fit: contain;}
+.ai-input > span {color: #999999; font-size: 14px; font-weight: 300;}
+.ai-input-right {display: flex; align-items: center; gap: 18px; margin-left: auto;}
+.ai-input-right img {width: 25px; height: 25px; object-fit: contain;}
+.ai-input-right img:last-child {
+  width: 35px; height: 35px; padding: 7px;
+  background: #004DBB; border-radius: 50%;
+}
+/* STEP 03. 이미지 크롭 */
+.dskill .crop {width: 100%; padding: 100px 0 110px;}
+.crop .dskill-title {margin-bottom: 55px;}
+.crop-sub-text {margin-top: 25px !important;}
+.crop-slider {display: flex; align-items: flex-start; gap: 20px; width: 100%;}
+.crop-image {
+  position: relative; flex: 1; min-width: 0; aspect-ratio: 870 / 1146;
+  overflow: hidden; background: #F2F2F2; border-radius: 18px;
+}
+.crop-slide-image {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: contain; opacity: 0; transition: opacity 0.7s ease;
+}
+.crop-slide-image.active {opacity: 1;}
+.crop-pagination {display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 35px;}
+.crop-pagination button {
+  display: block; flex: 0 0 8px; width: 8px; height: 8px; padding: 0; border: none;
+  border-radius: 50%; background: #F2F2F2; cursor: pointer; transition: background 0.3s ease;
+}
+.crop-pagination button.active {background: #282828;}
+/* -------------------------------- 디자인스킬 끝 -------------------------------- */
+
+
+/* -------------------------------- 푸터 시작 -------------------------------- */
+.footer {width: 100%; background: #F6F6F6; color: #282828; overflow: hidden;}
+.footer-inner {width: 82%; max-width: 1240px; margin: 0 auto; padding: 90px 0 80px 30px;}
+.footer-title {
+  font-size: clamp(32px, 3.8vw, 58px); font-weight: 300;
+  line-height: 1.3; letter-spacing: -2.5px;
+}
+.footer-title p {margin: 0; color: #282828;}
+.footer-name {
+  display: inline-block; font-weight: 600; background: linear-gradient(100deg, #235AE5 0%, #41CE88 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.footer-contact {margin-top: 85px;}
+.footer-message {
+  margin: 0 0 25px; color: #282828; font-size: clamp(17px, 1.8vw, 25px);
+  font-weight: 300; letter-spacing: -0.8px;line-height: 1.5;
+}
+.footer-message strong {font-weight: 600;}
+.footer-contact-list {display: flex; flex-direction: column; align-items: flex-start; gap: 10px;}
+.footer-contact-list a {
+  display: flex; align-items: center; gap: 12px; color: #282828;
+  font-size: clamp(16px, 1.6vw, 22px); font-weight: 300; letter-spacing: -0.5px;
+  text-decoration: none; opacity: 0.3; transition: opacity 0.3s ease;
+}
+.footer-contact-list a:hover {opacity: 1;}
+.footer-contact-list img {
+  display: block; width: 21px; height: 21px; object-fit: contain;
+  filter: brightness(0); opacity: 0.3; transition: opacity 0.3s ease;
+}
+.footer-contact-list a:hover img {opacity: 1;}
+/* -------------------------------- 푸터 끝 -------------------------------- */
+/* -------------------------------- 메인 콘텐츠 끝 -------------------------------- */
+
+
+
+/* -------------------------------- 반응형 시작 -------------------------------- */
+/* PC */
+@media (min-width: 901px) {
+   /* 00. 메인 영역 */  
+  .portfolio {
+    width: min(1000px, calc(100vw - max(260px, calc(50vw - 287px)) - 24px));
+    margin-left: max(260px, calc(50vw - 287px));
+  }
+
+  /* 02. 프로필 */
+  .profile-intro-item {min-height: 310px;}
+  .profile-content {padding: 65px 60px 100px;}
+
+  /* 03. 목차 */
+  .design-index {padding: 40px 16%;}
+
+  /* 04. 상세페이지 디자인 */
+  .detail-hero {min-height: 500px;}
+  .detail-preview {padding: 65px 8% 85px;}
+
+  /* 05. 광고디자인 */
+  .ad-design-computer {bottom: 0; width: 65%; max-width: 650px;}
+
+  /* 08. 디자인스킬 */
+  .dskill-inner {width: 82%; max-width: 1000px;}
+
+  /* 푸터 */
+  .footer-inner {width: 82%; padding-left: 30px;}
+}
+
+/* mobile */
+@media (max-width: 900px) {
+  /* 맨 위로 가기 버튼 */
+  .top-button {right: 16px; bottom: 80px;width: 33px; height: 33px;}
+  .top-arrow {
+    width: 12px; height: 12px; border-width: 4px;
+    transform: translateY(3px) rotate(45deg); transition: border-color 0.25s ease;
+  }
+
+  /* 하단 리모컨 */
+  .remote {
+    position: fixed; top: auto; right: 0; bottom: 0; left: 0;
+    transform: none; width: 100%; max-height: none; z-index: 1000;
+  }
+  .remote-inner {
+    display: block; padding: 0; border-radius: 0;
+    max-height: none; overflow: visible;
+  }
+  .remote-logo,.remote-pdf {display: none;}
+  .remote-nav {
+    display: flex; flex-direction: row; align-items: center; justify-content: space-around;
+    gap: 0; padding: 8px 10px; border: 0; overflow-x: auto; overflow-y: hidden;
+    white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .remote-nav::-webkit-scrollbar {display: none;}
+  .remote-nav a {
+    display: flex; align-items: center; justify-content: center;
+    flex: 1 0 auto; min-width: 40px; padding: 8px 10px; font-size: 0;
+  }
+  .remote-nav a.active::before {display: none;}
+  .remote-nav img {display: block; width: 17px; margin: 0;}
+
+  /* 00. 메인 영역 */  
+  .portfolio {width: 100%; margin-left: 0; padding-bottom: 70px;}
+
+  /* 01. 홈 */
+  .home {width: 100%; min-height: 0; padding: 0;}
+  .home-bg {width: 100%; height: auto;}
+  .home-title {top: 10%; left: 12%; font-size: clamp(20px, 4.8vw, 43px);}
+
+  /* 01-1. 홈 */
+  .hometro-content {top: 8%; right: 10%; width: 68%;}
+  .hometro-title {font-size: clamp(22px, 4.8vw, 45px);}
+  .hometro-description {margin-top: 25px; font-size: clamp(15px, 3.7vw, 18px);}
+  .hometro-description p {margin-bottom: 20px;}
+  .hometro-tags {gap: 7px; margin-top: 28px;}
+  .hometro-tags li {padding: 7px 13px; font-size: clamp(11px, 1.8vw, 16px);}
+
+  /* 01-2. 홈 */
+  .hometro-intro-content {padding: 83% 7% 9%;}
+  .hometro-intro-title {font-size: clamp(25px, 5.0vw, 47px);}
+  .hometro-intro-description {margin-top: 35px; font-size: clamp(15px, 3.7vw, 18px);}
+  .hometro-intro-description p {margin-bottom: 28px;}
+  .hometro-intro-highlight {font-size: clamp(17px, 3.7vw, 20px); line-height: 1.3; margin-top: 35px;}
+
+  /* 02. 프로필 */
+  .profile-intro-left {padding: 18px;}
+  .profile-name h2 {font-size: 29px;}
+  .profile-name p {font-size: 17px;}
+  .profile-intro-right {padding: 18px 12px;}
+  .profile-intro-right p {font-size: 8px;}
+  .profile-content {padding: 50px 35px 70px;}
+  .profile-heading h3 {font-size: 24px;}
+  .profile-info-row {grid-template-columns: 115px 1fr; font-size: 17px;}
+  .profile-license-list {gap: 15px;}
+  .profile-license-column .profile-info-row {grid-template-columns: 115px 1fr; font-size: 16px;}
+
+  /* 03. 목차 */
+  .design-index {padding: 35px 10%;}
+  .design-index-item {min-height: 68px; padding: 0 25px;}
+  .design-index-item span {font-size: 19px;}
+  .design-index-item strong {font-size: 21px;}
+
+   /* 04. 상세페이지 디자인 */
+  .detail-hero {min-height: 420px; padding: 45px 30px 15px;}
+  .detail-hero-phone {width: 85%;}
+  .detail-intro {min-height: 280px; padding: 30px 20px 65px;}
+  .detail-intro-title {font-size: 36px;}
+  .detail-intro-subtitle {margin: 15px 0 22px; font-size: 12px;}
+  .detail-intro-description {font-size: 14px;}
+  .detail-preview {min-height: auto; padding: 55px 6% 70px;}
+  .detail-preview-inner {
+    grid-template-columns: 46% 48%; grid-template-areas: "thumbnail phone" "button phone";
+    column-gap: 3%; row-gap: 25px;
+  }
+  .detail-thumbnail-list {gap: 9px;}
+  .detail-view-more {justify-self: center; width: 175px; min-height: 42px; font-size: 14px;}
+  .detail-screen-wrap {max-width: 230px;}
+
+  /* 05. 광고디자인 */
+  .ad-design-computer {width: 75%;}
+  .ad-design-intro {min-height: 500px; padding: 55px 20px 65px;}
+  .ad-design-title {font-size: 36px;}
+  .ad-design-subtitle {margin: 15px 0 22px; font-size: 12px;}
+  .ad-design-description {font-size: 14px;}
+  .ad-design-view-more {width: 175px; min-height: 42px; font-size: 14px;}
+  .ad-design-slider {gap: 10px; padding: 15px 0 70px;}
+  .ad-design-slider-track {gap: 10px;}
+  .ad-design-slider-track img {height: 220px;}
+
+  /* 06. 카드뉴스디자인 */
+  .card-news-intro {padding: 55px 20px 65px;}
+  .card-news-title {font-size: 36px;}
+  .card-news-subtitle {margin: 15px 0 22px; font-size: 12px;}
+  .card-news-description {font-size: 14px;}
+  .card-news-view-more {width: 175px; min-height: 42px; font-size: 14px;}
+  .card-news-slider {padding-bottom: 70px;}
+  .card-news-slider-window {width: 90%;}
+  .card-news-slide-page {gap: 8px; padding: 0 4px;}
+  .card-news-pagination {width: 90%; margin-top: 45px;}
+
+  /* 07. 웹퍼블리싱 */
+  .publishings-intro {padding: 55px 25px 80px;}
+  .publishing-title {font-size: 36px;}
+  .publishing-subtitle {margin: 15px 0 22px; font-size: 12px;}
+  .publishing-description {font-size: 14px;}
+
+  /* 08. 디자인스킬 */
+  .dskill-inner {width: 86%;}
+  .dskill .tool, .dskill .ai {padding: 75px 0;}
+  .dskill .tool::after,.dskill .ai::after {width: 86%;}
+  .dskill .crop {padding: 75px 0 85px;}
+  .dskill-title {margin-bottom: 40px;}
+  .dskill-title span {font-size: 14px;}
+  .dskill-title h2 {font-size: 27px;}
+  .dskill-title p {font-size: 16px;}
+  .tool-list {gap: 8px;}
+  .tool-item {border-radius: 15px; gap: 10px;}
+  .tool-item strong {font-size: 13px;}
+  .ai-window {padding: 45px 7%; border-radius: 25px;}
+  .ai-header {margin-bottom: 45px;}
+  .ai-header > img {width: 40px; height: 40px;}
+  .ai-header-right img {width: 65px; height: 40px; padding: 11px 18px;}
+  .ai-question {padding: 22px 25px;}
+  .ai-question span {font-size: 15px;}
+  .ai-question strong {font-size: 21px;}
+  .ai-answer {padding: 16px 22px; font-size: 15px;}
+  .ai-sub-images {gap: 8px;}
+  .ai-caption {margin: 22px 0; font-size: 12px;}
+  .ai-description {padding: 25px;}
+  .ai-description p {font-size: 16px;}
+  .ai-input {height: 55px; margin-top: 25px;}
+  .crop-slider {gap: 12px;}
+  .crop-image {border-radius: 14px;}
+  .crop-pagination {gap: 6px; margin-top: 28px;}
+  .crop-pagination button {flex-basis: 6px; width: 6px; height: 6px;}
+
+  /* 푸터 */
+  .footer-inner {width: 86%; padding: 70px 0 65px 25px;}
+  .footer-title {font-size: 6vw; letter-spacing: -2px;}
+  .footer-contact {margin-top: 65px;}
+  .footer-message {font-size: 2.5vw;}
+  .footer-contact-list a {font-size: 2.3vw;}
+  .footer-contact-list img {width: 19px; height: 19px;}
+}
+
+/* small mobile */
+@media (max-width: 480px) {
+   /* 01. 홈 */ 
+  .home-title {top: 10%; left: 7%; font-size: clamp(16px, 4.8vw, 24px); letter-spacing: -0.05em;}
+  .section {padding: clamp(50px, 7vw, 70px) clamp(20px, 4vw, 28px);}
+
+  /* 01-1. 홈 */
+  .hometro-content {top: 10%; right: 8%; width: 72%;}
+  .hometro-title {font-size: clamp(17px, 4.5vw, 23px); line-height: 1.45;}
+  .hometro-description {margin-top: 15px; font-size: clamp(9px, 2.4vw, 12px); line-height: 1.65;}
+  .hometro-description p {margin-bottom: 12px;}
+  .hometro-tags {gap: 5px; margin-top: 15px;}
+  .hometro-tags li {padding: 5px 9px; font-size: clamp(8px, 2vw, 10px);}
+
+  /* 01-2. 홈 */
+  .hometro-intro-content {padding: 83% 6% 12%;}
+  .hometro-intro-title {font-size: clamp(17px, 4.5vw, 23px); line-height: 1.5;}
+  .hometro-intro-description {margin-top: 20px; font-size: clamp(9px, 2.4vw, 12px); line-height: 1.5;}
+  .hometro-intro-description br {display: none;}
+  .hometro-intro-description p {margin-bottom: 15px;}
+  .hometro-intro-highlight {margin-top: 20px; font-size: clamp(9px, 2.4vw, 12px); line-height: 1.5;}
+
+  /* 02. 프로필 */
+  .profile-intro {gap: 5px;}
+  .profile-intro-left {padding: 12px;}
+  .profile-name h2 {font-size: 23px; letter-spacing: -1px;}
+  .profile-name p {font-size: 13px;}
+  .profile-intro-center p {font-size: 8px;}
+  .profile-intro-right {padding: 13px 8px;}
+  .profile-intro-right p {font-size: 6px; letter-spacing: 0;}
+  .profile-content {padding: 40px 20px 55px;}
+  .profile-info-block {padding-bottom: 25px; margin-bottom: 28px;}
+  .profile-heading {margin-bottom: 16px;}
+  .profile-heading h3 {font-size: 21px;}
+  .profile-heading span {font-size: 15px;}
+  .profile-info-row {grid-template-columns: 95px 1fr; gap: 5px; font-size: 14px;}
+  .profile-info-list {gap: 8px;}
+  .profile-license-list {grid-template-columns: 1fr; gap: 8px;}
+  .profile-license-column {gap: 8px;}
+  .profile-license-column .profile-info-row {grid-template-columns: 130px 1fr; font-size: 14px;}
+
+   /* 03. 목차 */
+  .design-index {padding: 25px 20px;}
+  .design-index-list {gap: 9px;}
+  .design-index-item {min-height: 58px; padding: 0 18px; border-radius: 10px;}
+  .design-index-item span {font-size: 15px; letter-spacing: -0.5px;}
+  .design-index-item strong {font-size: 17px;}
+
+   /* 04. 상세페이지 디자인 */
+  .detail-hero {min-height: auto; padding: 45px 15px 15px;}
+  .detail-hero-phone {width: 100%;}
+  .detail-intro {min-height: 250px; padding: 35px 15px 55px;}
+  .detail-intro-title {font-size: 30px; letter-spacing: -1px;}
+  .detail-intro-subtitle {margin: 15px 0 20px; font-size: 11px; letter-spacing: 4px;}
+  .detail-intro-description {font-size: 13px; line-height: 1.9; word-break: keep-all;}
+  .detail-preview {min-height: auto; padding: 45px 25px 60px;}
+  /* 썸네일 → 핸드폰 → 버튼 순서 */
+  .detail-preview-inner {
+    display: grid; grid-template-columns: 1fr; grid-template-rows: auto auto auto;
+    grid-template-areas: "thumbnail" "phone" "button"; justify-items: center; gap: 35px;
+  }
+  .detail-thumbnail-area {width: 100%; max-width: 300px;}
+  .detail-thumbnail-list {gap: 9px;}
+  .detail-thumbnail {border-radius: 4px;}
+  .detail-preview-phone {width: 100%;}
+  .detail-screen-wrap {width: 75%; max-width: 240px;}
+  .detail-view-more {justify-self: center; width: 175px; min-height: 42px; margin: 0; font-size: 14px;}
+
+   /* 05. 광고디자인 */
+  .ad-design-computer {width: 95%;}
+  .ad-design-intro {min-height: 430px; padding: 45px 15px 55px;}
+  .ad-design-title {font-size: 30px; letter-spacing: -1px;}
+  .ad-design-subtitle {margin: 15px 0 20px; font-size: 11px; letter-spacing: 4px;}
+  .ad-design-description {font-size: 13px; line-height: 1.9; word-break: keep-all;}
+  .ad-design-view-more {width: 175px; min-height: 42px; margin-top: 35px; font-size: 14px;}
+  .ad-design-slider {gap: 9px; padding: 10px 0 60px;}
+  .ad-design-slider-track {gap: 9px;}
+  .ad-design-slider-track img {height: 160px;}
+
+  /* 06. 카드뉴스디자인 */
+  .card-news-intro {padding: 45px 15px 55px;}
+  .card-news-title {font-size: 30px; letter-spacing: -1px;}
+  .card-news-subtitle {margin: 15px 0 20px; font-size: 11px; letter-spacing: 4px;}
+  .card-news-description {font-size: 13px; line-height: 1.9; word-break: keep-all;}
+  .card-news-view-more {width: 175px; min-height: 42px; margin-top: 35px; font-size: 14px;}
+  .card-news-slider {padding-bottom: 60px;}
+  .card-news-slider-window {width: 92%;}
+  .card-news-slide-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto); gap: 8px; padding: 0 3px;
+  }
+  .card-news-pagination {width: 92%; margin-top: 35px;}
+
+  /* 07. 웹퍼블리싱 */
+  .publishing-hero img {width: 100%;}
+  .publishings-intro {padding: 40px 20px 65px;}
+  .publishing-title {font-size: 30px;}
+  .publishing-subtitle {margin: 15px 0 20px; font-size: 11px; letter-spacing: 4px;}
+  .publishing-description {font-size: 13px; line-height: 1.9; word-break: keep-all;}
+
+  /* 08. 디자인스킬 */
+  .dskill-inner {width: 90%;}
+  .dskill .tool,.dskill .ai {padding: 55px 0;}
+  .dskill .tool::after,.dskill .ai::after {width: 90%;}
+  .dskill .crop {padding: 55px 0 65px;}
+  .dskill-title {margin-bottom: 30px;}
+  .dskill-title span {margin-bottom: 7px; font-size: 12px;}
+  .dskill-title h2 {margin-bottom: 12px; font-size: 23px; letter-spacing: -1px;}
+  .dskill-title p {font-size: 13px; line-height: 1.55; letter-spacing: -0.5px;}
+  .tool-list {gap: 5px;}
+  .tool-item {gap: 8px; border-radius: 12px;}
+  .tool-item img {width: 42%;}
+  .tool-item strong {font-size: 9px; letter-spacing: -0.5px;}
+  .ai-window {padding: 25px 7%; border-radius: 18px;}
+  .ai-header {margin-bottom: 35px;}
+  .ai-header > img {width: 30px; height: 30px; padding: 8px;}
+  .ai-header-right {gap: 6px;}
+  .ai-header-right img {width: 45px; height: 30px; padding: 8px 13px;}
+  .ai-question {max-width: 90%; padding: 13px 15px; margin-bottom: 18px; border-radius: 15px;}
+  .ai-question span {font-size: 10px;}
+  .ai-question strong {font-size: 13px;}
+  .ai-answer {padding: 11px 15px; margin-bottom: 18px; border-radius: 13px; font-size: 11px;}
+  .ai-main-image {width: 65%; border-radius: 15px;}
+  .ai-sub-images {gap: 5px; margin-top: 10px;}
+  .ai-caption {margin: 15px 0; font-size: 9px;}
+  .ai-description {padding: 15px; border-radius: 15px;}
+  .ai-description p {font-size: 11px; line-height: 1.6; letter-spacing: -0.5px;}
+  .ai-input {height: 38px; gap: 10px; padding: 0 13px; margin-top: 18px;}
+  .ai-input > img {width: 15px; height: 15px;}
+  .ai-input > span {font-size: 9px;}
+  .ai-input-right {gap: 10px;}
+  .ai-input-right img {width: 17px; height: 17px;}
+  .ai-input-right img:last-child {width: 24px; height: 24px; padding: 5px;}
+  .crop .dskill-title {margin-bottom: 30px;}
+  .crop-sub-text {margin-top: 17px !important;}
+  .crop-slider {gap: 8px;}
+  .crop-image {border-radius: 10px;}
+  .crop-pagination {gap: 5px; margin-top: 22px;}
+  .crop-pagination button {flex-basis: 5px; width: 5px; height: 5px;}
+
+   /* 푸터 */
+  .footer-inner {width: 90%; padding: 55px 0 50px 15px;}
+  .footer-title {font-size: 8vw; letter-spacing: -1.5px;}
+  .footer-contact {margin-top: 50px;}
+  .footer-message {margin-bottom: 18px; font-size: 4vw; letter-spacing: -0.5px;}
+  .footer-contact-list {gap: 9px;}
+  .footer-contact-list a {gap: 8px; font-size: 3.6vw;}
+  .footer-contact-list img {width: 17px; height: 17px;}
+}
+/* -------------------------------- 반응형 끝 -------------------------------- */
+
+
+/* -------------------------------- a태그 마우스포인터 변경 시작 -------------------------------- */
+a,a *,button,button * {cursor: pointer !important;}
+/* -------------------------------- a태그 마우스포인터 변경 끝 -------------------------------- */

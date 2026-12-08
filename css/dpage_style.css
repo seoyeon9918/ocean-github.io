@@ -1,0 +1,164 @@
+
+/* 기본 설정 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+* {box-sizing: border-box;}
+html {scroll-behavior: smooth;}
+body {margin: 0; background: #000; color: #fff; font-family: "Pretendard", sans-serif;}
+a {color: inherit; text-decoration: none;}
+img {display: block; max-width: 100%;}
+
+/* 01. 메인 영역 */
+.detail-hero {position: relative; width: 100%; height: 56.25vw; min-height: 560px; max-height: 1080px; overflow: hidden; background: #02091d;}
+.detail-bg {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;}
+.detail-topbar {position: absolute; top: 7.5%; left: 50%; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 72%; max-width: 1400px; transform: translateX(-50%);}
+.detail-home {display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; cursor: pointer;}
+.detail-home img {width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.2; transition: opacity 0.3s ease;}
+.detail-home:hover img {opacity: 1;}
+.detail-topbar-info {display: flex; align-items: center; gap: clamp(35px, 5vw, 100px);}
+.detail-topbar-info a {color: rgba(255, 255, 255, 0.22); font-size: clamp(10px, 1.05vw, 16px); font-weight: 400; cursor: pointer; transition: color 0.3s ease;}
+.detail-topbar-info a:hover {color: #fff;}
+.detail-hero-content {position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: space-between; width: 67%; max-width: 1300px; transform: translate(-50%, -45%);}
+.detail-phone {width: 38%; opacity: 0; animation: detailPhoneAppear 1s ease forwards;}
+.detail-phone img {width: 100%; height: auto; animation: detailPhoneFloat 4.5s ease-in-out 1s infinite; filter: drop-shadow(0 12px 18px rgba(53, 151, 221, 0.406));}
+@keyframes detailPhoneAppear {
+  from {opacity: 0; transform: translateY(35px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+@keyframes detailPhoneFloat {
+  0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-12px);}
+}
+.detail-heading {display: flex; flex-direction: column; align-items: flex-end; width: 48%; text-align: right;}
+.detail-heading h1 {display: flex; flex-direction: column; align-items: flex-end; margin: 0; color: #fff; font-size: clamp(38px, 4.5vw, 72px); font-weight: 750; line-height: 1.12; letter-spacing: -2px; text-align: right;}
+.detail-heading p {margin: 75px 0 0; color: #4a4a4a; font-size: clamp(11px, 1.1vw, 16px); font-weight: 400; line-height: 1.5; text-align: right;}
+
+/* 02. 상세페이지 갤러리 */
+.detail-gallery {width: 100%; padding: 90px 20px 100px; background: #010305; color: #fff;}
+.detail-gallery-group {width: 100%; max-width: 900px; margin: 0 auto;}
+.detail-gallery-group + .detail-gallery-group {margin-top: 150px;}
+.detail-gallery-heading {margin: 0 0 48px; text-align: center;}
+.detail-gallery-heading h2 {margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.8px;}
+.detail-gallery-heading p {margin: 14px 0 0; font-size: clamp(14px, 1.6vw, 18px); line-height: 1.4; font-weight: 500;}
+.detail-gallery-grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;}
+.detail-gallery-card {position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: #fff; cursor: pointer; aspect-ratio: 1500 / 1974;}
+.detail-gallery-card img {display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease;}
+.detail-gallery-card:hover img {transform: scale(1.035);}
+
+/* MOV 표시 */
+.detail-gallery-mov {position: absolute; right: 3%; bottom: 3%; display: flex; align-items: center; justify-content: center; width: 21%; min-width: 56px; height: auto; aspect-ratio: 2.3 / 1; padding: 0 12px; border-radius: 999px; background: #9f2028; color: #fff; font-size: 13px; line-height: 1; font-weight: 700; letter-spacing: 0.5px;}
+
+/* 상세페이지 팝업 */
+.detail-gallery-modal {position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-start; justify-content: center; padding: 8vh 20px 6vh; background: rgba(0, 0, 0, 0.78); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s ease, visibility 0s linear 0.3s;}
+.detail-gallery-modal.is-open {opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.3s ease, visibility 0s;}
+.detail-gallery-modal-panel {position: relative; width: min(460px, 100%); max-height: 84vh; margin-top: 0; overflow: visible; opacity: 0; transform: scale(0.97) translateY(8px); filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.4)); transition: opacity 0.3s ease, transform 0.3s ease;}
+.detail-gallery-modal.is-open .detail-gallery-modal-panel {opacity: 1; transform: scale(1) translateY(0);}
+.detail-gallery-modal-content {width: 100%; max-height: 84vh; overflow-y: auto; overflow-x: hidden; border-radius: 18px; background: #191919; scrollbar-width: none; overscroll-behavior: contain;}
+.detail-gallery-modal-content::-webkit-scrollbar {display: none;}
+.detail-gallery-modal-content img {display: block; width: 100%; height: auto; margin: 0; border: 0;}
+.detail-gallery-close {position: absolute; top: 0; right: -48px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #333; color: #fff; font-size: 27px; line-height: 1; cursor: pointer; transition: background 0.2s ease;}
+.detail-gallery-close:hover {background: #9f2028;}
+
+/* 최상단 버튼 */
+.top-button {position: fixed; right: 35px; bottom: 35px; z-index: 100; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: none; border-radius: 50%; background: #2b2b2b; cursor: pointer; transition: background 0.3s ease;}
+.top-button span {width: 11px; height: 11px; margin-top: 5px; border-top: 2px solid #fff; border-left: 2px solid #fff; transform: rotate(45deg); transition: border-color 0.3s ease;}
+.top-button:hover {background: #fff;}
+.top-button:hover span {border-color: #2b2b2b;}
+
+/* 푸터 */
+.detail-footer {width: 100%; padding: 60px 20px 100px; background: #010305; color: rgba(255,255,255,0.3); text-align: center;}
+.detail-footer-inner {width: 100%; max-width: 900px; margin: 0 auto;}
+.detail-footer-line {width: 100%; height: 1px; background: rgba(255,255,255,0.6);}
+.detail-footer-text {margin-top: 80px;}
+.detail-footer-year {margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.5px;}
+.detail-footer-title {display: flex; flex-direction: column; gap: 4px; margin: 12px 0 0; font-size: 12px; font-weight: 500; line-height: 1.3; letter-spacing: 0.2px;}
+
+@media (max-width: 900px) {
+  .detail-footer {padding: 45px 24px 75px;}
+  .detail-footer-text {margin-top: 55px;}
+  .detail-footer-year {font-size: 12px;}
+  .detail-footer-title {flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 3px; margin-top: 12px; font-size: 10px; letter-spacing: 0;}
+}
+
+@media (max-width: 480px) {
+  .detail-footer {padding: 35px 22px 60px;}
+  .detail-footer-text {margin-top: 45px;}
+  .detail-footer-year {font-size: 11px;}
+  .detail-footer-title {flex-wrap: nowrap; gap: 3px; margin-top: 10px; font-size: 9px; white-space: nowrap;}
+}
+
+
+/* PC */
+@media (min-width: 901px) {
+  .detail-hero-content {width: 67%;}
+  .detail-gallery {padding-top: 100px;}
+}
+
+/* 태블릿 */
+@media (max-width: 900px) {
+  .detail-hero {height: 90vw; min-height: 500px; max-height: 700px;}
+  .detail-hero-content {top: 46%; flex-direction: column; justify-content: center; gap: 20px; width: 75%; transform: translate(-50%, -45%);}
+  .detail-topbar {top: 40px; width: 84%; left: 50%; transform: translateX(-50%);}
+  .detail-home {width: 18px; height: 18px;}
+  .detail-home img {opacity: 1; transition: none;}
+  .detail-home:hover img {opacity: 1;}
+  .detail-topbar-info {gap: 12px;}
+  .detail-topbar-info a {font-size: 9px; color: #fff; transition: none;}
+  .detail-topbar-info a:hover {color: #fff;}
+  .detail-phone {width: 48%;}
+  .detail-heading {align-items: center; width: 100%; text-align: center;}
+  .detail-heading h1 {flex-direction: row; justify-content: center; align-items: center; gap: 10px; font-size: clamp(30px, 5vw, 48px); letter-spacing: -1px; text-align: center;}
+  .detail-heading p {margin-top: 25px; font-size: 13px; text-align: center;}
+  .top-button {right: 22px; bottom: 22px; width: 38px; height: 38px;}
+  .detail-gallery {padding: 75px 24px 85px;}
+  .detail-gallery-group {max-width: 620px;}
+  .detail-gallery-heading {margin-bottom: 34px;}
+  .detail-gallery-group + .detail-gallery-group {margin-top: 110px;}
+  .detail-gallery-grid {gap: 12px;}
+  .detail-gallery-modal {padding: 8vh 24px 5vh;}
+  .detail-gallery-modal-panel {width: min(440px, 100%); max-height: 84vh;}
+  .detail-gallery-modal-content {max-height: 84vh;}
+  .detail-gallery-close {top: 0; right: -44px; width: 36px; height: 36px;}
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  .detail-hero {height: 90vw; min-height: 520px; max-height: 650px;}
+  .detail-hero-content {top: 47%; width: 88%; gap: 12px; transform: translate(-50%, -45%);}
+  .detail-topbar {top: 38px; left: 50%; right: auto; width: 76%; max-width: none; transform: translateX(-50%);}
+  .detail-home {width: 18px; height: 18px;}
+  .detail-topbar-info {gap: 10px;}
+  .detail-topbar-info a {font-size: 9px;}
+  .detail-phone {width: 58%;}
+  .detail-heading {align-items: center; width: 100%; text-align: center;}
+  .detail-heading h1 {justify-content: center; gap: 5px; font-size: clamp(25px, 6.5vw, 32px); letter-spacing: -0.8px; text-align: center; white-space: nowrap;}
+  .detail-heading p {margin-top: 15px; font-size: 12px; line-height: 1.5; text-align: center;}
+
+  .detail-gallery {padding: 65px 22px 75px;}
+  .detail-gallery-group {max-width: 390px;}
+  .detail-gallery-heading {margin-bottom: 28px;}
+  .detail-gallery-heading h2 {font-size: 23px; letter-spacing: -0.5px;}
+  .detail-gallery-heading p {margin-top: 10px; font-size: 13px;}
+  .detail-gallery-group + .detail-gallery-group {margin-top: 85px;}
+  .detail-gallery-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;}
+  .detail-gallery-card {border-radius: 7px;}
+  .detail-gallery-mov {right: 3.5%; bottom: 3.5%; width: 24%; min-width: 50px; font-size: 12px;}
+
+  /* 모바일 팝업 전체 화면 */
+  .detail-gallery-modal {align-items: stretch; padding: 0; background: rgba(0, 0, 0, 0.96);}
+  .detail-gallery-modal-panel {display: flex; flex-direction: column; width: 100%; height: 100%; max-height: none; overflow: hidden; filter: none; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease;}
+  .detail-gallery-modal.is-open .detail-gallery-modal-panel {transform: translateY(0);}
+  .detail-gallery-modal-content {flex: 1; width: 100%; height: 100%; max-height: none; overflow-x: hidden; overflow-y: auto; border-radius: 0; background: #191919; overscroll-behavior: contain;}
+  .detail-gallery-modal-content img {width: 100%; height: auto;}
+  .detail-gallery-close {position: absolute; top: 16px; left: 16px; right: auto; width: 42px; height: 42px; border-radius: 50%; background: #333; color: #fff; font-size: 0; transition: background 0.2s ease;}
+  .detail-gallery-close::before {content: "‹"; display: block; margin: -4px 0 0 -2px; color: #fff; font-family: Arial, sans-serif; font-size: 38px; font-weight: 300; line-height: 1;}
+  .detail-gallery-close:hover {background: #9f2028;}
+
+  .top-button {right: 15px; bottom: 15px; width: 34px; height: 34px;}
+  .top-button span {width: 9px; height: 9px;}
+}
+
+/* 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .detail-phone, .detail-phone img {animation: none; opacity: 1; transform: none;}
+  .detail-gallery-modal, .detail-gallery-modal-panel, .detail-gallery-card img, .detail-gallery-close {transition: none;}
+}
