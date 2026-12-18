@@ -1023,7 +1023,7 @@ img {display: block; max-width: 100%;}
   .detail-view-more {justify-self: center; width: 175px; min-height: 42px; margin: 0; font-size: 14px;}
 
    /* 05. 광고디자인 */
-  .ad-design-computer {width: 95%;}
+  .ad-design-computer {width: 75%;}
   .ad-design-intro {min-height: 430px; padding: 45px 15px 55px;}
   .ad-design-title {font-size: 30px; letter-spacing: -1px;}
   .ad-design-subtitle {margin: 15px 0 20px; font-size: 11px; letter-spacing: 4px;}
